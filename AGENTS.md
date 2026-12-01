@@ -34,7 +34,7 @@ These affect other people or cannot be undone, so they are the owner's call each
 
 Each of these was chosen because of a specific failure. They can change, but a change should answer the reason given.
 
-- **Website checks fetch ordinary pages on ordinary hosts**, not dedicated connectivity-check pages such as `generate_204`, `captive.apple.com` or `detectportal.firefox.com`. Reason: a network can allowlist those pages while blocking everything else, and the app would then report working internet. The test `portalAndAllowlistedConnectivityPagesAreRejected` records this. A past session proposed switching to those pages for their small size and only caught the conflict while wiring it in.
+- **Website checks fetch ordinary pages on ordinary hosts**, not dedicated connectivity-check pages such as `generate_204`, `captive.apple.com` or `detectportal.firefox.com`. Reason: a network can allowlist those pages while blocking everything else, and the app would then report working internet. The test `portalAndAllowlistedConnectivityPagesAreRejected` records this. Their small size makes them tempting; weigh that against this reason before proposing them.
 - **Checks verify the response body, not the connection.** Reason: portals and in-flight proxies answer TCP and TLS handshakes, redirects and bare 200s locally. For the same reason a bare connect time is not shown as latency.
 - **A probe the Mac could not run is `unmeasured`, not lost.** Reason: a helper that failed to launch or a check cut off by its own deadline says nothing about the network, and counting it would blame the connection for a local fault.
 - **Each website check opens a fresh connection with proxies bypassed.** Reason: reused connections, cached sessions and system proxies can succeed when new connections cannot. This is the main thing to weigh before moving checks off `curl`.
@@ -69,7 +69,7 @@ SOLID is a useful guide here, applied in proportion to an app this size:
 
 ## Keeping the docs true
 
-The docs were checked line by line against the code in November 2026. To keep them that way, a behaviour change usually needs a doc change:
+The docs are meant to match the code line by line. To keep them that way, a behaviour change usually needs a doc change:
 
 - Probe or scoring behaviour: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md), and [docs/USER-GUIDE.md](docs/USER-GUIDE.md) if the menu wording changes.
 - A stats field or log line: [docs/LOGS.md](docs/LOGS.md). Old entries stay in users' files, so it helps to say what older ones contained.
